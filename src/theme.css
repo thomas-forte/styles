@@ -1,6 +1,7 @@
 /* Default chrome tokens for @thomas-forte/styles `primary` scheme.
  * Consumers override these in their own CSS after importing this file. */
 @theme {
+  --text-base: 16px;
   --color-styles-primary-fg: var(--color-slate-100);
   --color-styles-primary-fg-muted: var(--color-slate-200);
   --color-styles-primary-placeholder: var(--color-slate-500);
