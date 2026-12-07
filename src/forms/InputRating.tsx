@@ -75,7 +75,7 @@ export const InputRating = ({
           onChange={onChange}
           required={required}
           disabled={disabled}
-          className={`hidden rounded-md px-3 py-1.5 text-base sm:text-sm/6 ${COLOR_SCHEME_CLASS_INPUT[color]}`}
+          className={`hidden rounded-md px-3 py-1.5 text-base ${COLOR_SCHEME_CLASS_INPUT[color]}`}
         />
         {Array.from({ length: 5 }).map((_, index) => (
           <div key={index}>
@@ -88,7 +88,7 @@ export const InputRating = ({
               onChange={onChange}
               required={required}
               disabled={disabled}
-              className={`hidden rounded-md px-3 py-1.5 text-base sm:text-sm/6 ${COLOR_SCHEME_CLASS_INPUT[color]}`}
+              className={`hidden rounded-md px-3 py-1.5 text-base ${COLOR_SCHEME_CLASS_INPUT[color]}`}
             />
             <label
               htmlFor={`${id ?? name}-${index}`}
