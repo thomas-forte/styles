@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.6.1](https://github.com/thomas-forte/styles/compare/v3.6.0...v3.6.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* updating the base font size to 16px for all breakpoints ([#34](https://github.com/thomas-forte/styles/issues/34)) ([f734667](https://github.com/thomas-forte/styles/commit/f734667e0788d3b71c8278cc0005edca8b38acc8))
+
 # [3.6.0](https://github.com/thomas-forte/styles/compare/v3.5.2...v3.6.0) (2026-11-19)
 
 
