@@ -6,7 +6,7 @@ export const FIELD_COLOR_SCHEME_CLASS_LABEL: Record<ColorScheme, string> = {
 };
 
 const FIELD_CONTROL_BASE =
-  "block w-full rounded-md border px-3 py-1.5 text-base leading-6";
+  "block w-full rounded-md border px-3 py-1.5 text-base leading-6 sm:text-sm/6";
 
 export const FIELD_COLOR_SCHEME_CLASS_CONTROL: Record<ColorScheme, string> = {
   primary: [
