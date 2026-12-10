@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+# [3.7.0](https://github.com/thomas-forte/styles/compare/v3.6.2...v3.7.0) (2026-12-10)
+
+
+### Features
+
+* allow dialogs to be faded, added zIndex override ([#37](https://github.com/thomas-forte/styles/issues/37)) ([a72d231](https://github.com/thomas-forte/styles/commit/a72d231de691b745e0ecfe8333d708e1898763bb))
+
 ## [3.6.2](https://github.com/thomas-forte/styles/compare/v3.6.1...v3.6.2) (2026-12-07)
 
 
