@@ -23,6 +23,8 @@ export type ConfirmDialogProps = {
   /** Defaults to `"md"`. */
   triggerButtonSize?: ButtonSize;
   triggerDisabled?: boolean;
+  /** Called when the confirm dialog opens or closes. */
+  onOpenChange?: (isOpen: boolean) => void;
 };
 
 /**
@@ -39,18 +41,24 @@ export const ConfirmDialog = ({
   triggerButtonColor = "slate",
   triggerButtonSize = "md",
   triggerDisabled = false,
+  onOpenChange,
 }: ConfirmDialogProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const setOpen = (open: boolean) => {
+    setIsOpen(open);
+    onOpenChange?.(open);
+  };
+
   const handleConfirm = () => {
     onConfirm?.();
-    setIsOpen(false);
+    setOpen(false);
   };
 
   return (
     <>
       <Button
-        onClick={() => setIsOpen(true)}
+        onClick={() => setOpen(true)}
         size={triggerButtonSize}
         color={triggerButtonColor}
         disabled={triggerDisabled}
@@ -60,13 +68,13 @@ export const ConfirmDialog = ({
       <Dialogify
         title={title}
         isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
+        onClose={() => setOpen(false)}
       >
         <DialogBody message={message} />
         <div className="mt-4 flex justify-between items-center gap-2">
           <Button
             type="button"
-            onClick={() => setIsOpen(false)}
+            onClick={() => setOpen(false)}
           >
             Cancel
           </Button>
