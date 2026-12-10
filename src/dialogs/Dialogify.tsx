@@ -21,6 +21,12 @@ export type DialogifyProps = {
   description?: string;
   /** Defaults to `"md"`. */
   size?: DialogifySize;
+  /** Trailing header actions, beside the title. */
+  actions?: ReactNode;
+  /** Dim this dialog while another dialog is stacked on it. */
+  faded?: boolean;
+  /** Defaults to `10`. */
+  zIndex?: number;
   isOpen: boolean;
   onClose: () => void;
   /** Body content under the title (forms, {@link DialogBody}, actions, etc.). */
@@ -33,6 +39,9 @@ export const Dialogify = ({
   isOpen,
   onClose,
   size = "md",
+  actions,
+  faded = false,
+  zIndex = 10,
   children,
 }: DialogifyProps) => {
   return (
@@ -40,24 +49,38 @@ export const Dialogify = ({
       <Dialog
         open={isOpen}
         as="div"
-        className="relative z-10 focus:outline-none"
+        className="relative focus:outline-none"
+        style={{ zIndex }}
         onClose={onClose}
       >
-        <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
+        <div
+          className="fixed inset-0 w-screen overflow-y-auto"
+          style={{ zIndex }}
+        >
           <div className="flex min-h-full items-center justify-center p-1 sm:p-2 md:p-4">
             <DialogPanel
               transition
-              className={`w-full rounded-xl bg-white/5 p-2 pt-4 sm:p-4 md:p-6 backdrop-blur-2xl duration-300 ease-out data-closed:transform-[scale(95%)] data-closed:opacity-0 ${SIZE_CLASS[size]}`}
+              className={`w-full rounded-xl bg-white/5 p-2 pt-4 sm:p-4 md:p-6 backdrop-blur-2xl duration-300 ease-out data-closed:transform-[scale(95%)] data-closed:opacity-0 ${faded ? "backdrop-contrast-50" : ""} ${SIZE_CLASS[size]}`}
             >
-              <DialogTitle
-                as="div"
-                className="mb-4"
+              <div
+                className={
+                  actions
+                    ? "mb-4 flex flex-col items-start justify-between gap-2 md:flex-row md:items-center"
+                    : "mb-4"
+                }
               >
-                <Title
-                  as="h3"
-                  text={title}
-                />
-              </DialogTitle>
+                <DialogTitle as="div">
+                  <Title
+                    as="h3"
+                    text={title}
+                  />
+                </DialogTitle>
+                {actions ? (
+                  <div className="flex gap-2 self-end md:self-auto">
+                    {actions}
+                  </div>
+                ) : null}
+              </div>
               {children}
             </DialogPanel>
           </div>
